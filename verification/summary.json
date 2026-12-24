@@ -1,0 +1,96 @@
+{
+  "project": "hearthlorn-mmd-pipeline",
+  "scope": "pipeline code and recorded verification summary; proprietary assets excluded",
+  "status": "stage1 complete and stage2 C01 promoted; broader self-collision remains future work",
+  "final_recorded_artifacts": {
+    "pbr": {
+      "bytes": 13038698,
+      "sha256": "3D014A31DB3E74719C0B3117BEB8DE65DEA4FF63A6F1129C3840442F832219AA",
+      "vertices": 32349,
+      "triangles": 39645,
+      "deform_bones": 327,
+      "shape_keys_total": 57,
+      "shape_keys_basis": 1,
+      "shape_keys_procedural": 45,
+      "shape_keys_original_animation_derived": 11,
+      "original_actions": 11,
+      "original_action_rotation_fcurves_each": 288,
+      "original_sample_rate_fps": 60
+    },
+    "pmx": {
+      "bytes": 2811054,
+      "sha256": "7263F95AA4779FCD07871E7FC5A7C7DE559FA2E260AFE26962340A6D159F78B8",
+      "vertices": 32213,
+      "triangles": 39581,
+      "bones": 336,
+      "ik_solver_bones": 4,
+      "materials": 6,
+      "textures": 4,
+      "vertex_morphs": 56,
+      "rigid_entries": 222,
+      "rigid_dynamic": 193,
+      "rigid_static": 29,
+      "joints": 193,
+      "dynamic_masks": {"496": 81, "336": 2, "48": 34, "80": 19, "0": 57},
+      "validation_fields_true": 52,
+      "validation_fields_total": 52
+    },
+    "reimport_project": {
+      "bytes": 5349564,
+      "sha256": "326BE5DB214FDEC0477BE00D1F3B1BD89D2F122F0A55CD266571FD70652A577A",
+      "rigid_body_objects": 222,
+      "joint_objects": 193,
+      "armature_bones": 336,
+      "mesh_shape_keys_including_basis": 57
+    }
+  },
+  "rigid_body_accounting": {
+    "dynamic_capsules": 193,
+    "mode1_hair": 57,
+    "mode2_cloth_accessories": 136,
+    "inner_body_hit_capsules": 13,
+    "attached_part_capsules": 6,
+    "anchors": 10,
+    "jnt_bones_with_rigid_reference": "195/195",
+    "attached_part_bones_resolved": ["ShoulderPart1_R", "ShoulderPart1_L", "ElbowPart1_R", "ElbowPart1_L", "HipPart1_R", "HipPart1_L"]
+  },
+  "original_emotions_recovered": {
+    "raw_clips_exported": 17,
+    "main_clips_mapped": 11,
+    "auxiliary_fragments_not_fully_mapped": 6,
+    "facial_transform_paths": 72,
+    "applied_channels": "rotations only; original small translations not applied",
+    "peak_vertex_displacement_mm_range": [0.459, 3.579],
+    "clip_names": ["Ani_Default", "Ani_CloseEye", "Ani_Blink", "Ani_Idleshow", "Ani_Battle_Hit", "Ani_Battle_Stun", "Ani_PhotoGraph_Angry", "Ani_PhotoGraph_Gentle", "Ani_PhotoGraph_Shy", "Ani_PhotoGraph_Surprise", "Ani_PhotoGraph_Trouble"]
+  },
+  "native_mmd": {
+    "engine": "MikuMikuDance 9.32 x64 native physics",
+    "baseline": {
+      "IRISOUT_M": {"last_frame": 785, "frames_stepped": 786, "samples": 158},
+      "HoldOnTight": {"last_frame": 436, "frames_stepped": 437, "samples": 89},
+      "PhutHon": {"last_frame": 1140, "frames_stepped": 1141, "samples": 229},
+      "total_samples": 476,
+      "sampling": "sequential frame stepping; export every 5th frame including endpoints"
+    },
+    "candidate_C01": {
+      "change": "41 PHY_CoatHem_* masks from 400 to 496; radii/masses/damping/limits/geometry unchanged",
+      "samples_complete": 476,
+      "IRISOUT_M": "158/158",
+      "HoldOnTight": "89/89",
+      "PhutHon": "229/229",
+      "rc_zero": true,
+      "missing": 0,
+      "promoted_to_final": true
+    },
+    "candidates_C02_C03": "isolated experiments only; not promoted"
+  },
+  "not_proven_or_not_delivered": [
+    "zero triangle-level cloth intersection",
+    "cloth-cloth self collision",
+    "accessory-accessory self collision",
+    "hair-body collision (57 hair bodies remain isolated)",
+    "arbitrary untested VMD motions",
+    "manual 100% zoom inspection of every native frame",
+    "embedding original Actions as PMX animation; PMX embeds derived vertex morph targets only"
+  ]
+}

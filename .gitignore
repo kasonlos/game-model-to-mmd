@@ -1,0 +1,39 @@
+# Game / model binaries and motion assets: local-only, never committed
+*.pmx
+*.pmd
+*.vmd
+*.vpd
+*.blend
+*.blend1
+*.fbx
+*.anim
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.exr
+*.tga
+*.dds
+*.mp4
+*.zip
+*.7z
+*.rar
+*.nupkg
+
+# Local build/output
+_work/
+__pycache__/
+*.pyc
+*.log
+*.tmp
+*.bak
+.env
+.venv/
+node_modules/
+
+# Raw reverse-engineering artifacts
+*.dll
+*.exe
+*.pdb
+extracted/
+Maps/

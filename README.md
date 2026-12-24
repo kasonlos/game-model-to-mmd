@@ -5,6 +5,20 @@
 
 > **Code and documentation only. No game assets are redistributed.**
 
+
+## 使用前必须自行提供 / Required inputs supplied by the user
+
+**本项目不附带任何游戏客户端、资源目录、角色模型、贴图、动作数据或第三方工具。** 使用者必须自行准备：
+
+1. **对应游戏的资源目录**——你有权访问和使用的已安装游戏或其合法导出的资源目录；脚本/profile 中的路径需自行填写。
+2. **目标角色名字（或内部角色 ID）**——用于定位该角色对应的骨架、网格、材质、贴图、表情与动作。不同游戏规则不同，不能保证自动识别，你需要编写或调整适配器。
+3. 有权使用的 Blender、mmd_tools/SekaiBlender、原生 MikuMikuDance、Python 等运行环境。
+4. 源资源的合法使用许可及相应合规授权。
+
+> ### 合规声明 / Compliance notice
+> **本项目仅为学习交流与技术研究，不用于商业用途；不代表任何游戏厂商、角色或工具权利人的官方立场。** 本项目与米哈游/HoYoverse 及其他权利人无关联，未获其赞助或背书。仓库不包含、也不提供任何游戏原始资产、破解程序、密钥、账号或第三方工具。使用者应自行取得并遵守所在地区法律、游戏服务条款、软件许可和知识产权规定；不得用本项目侵权、绕过访问控制、规避收费、商业分发或从事其他违法用途。因使用本项目或自行提供的资源产生的后果由使用者自行承担。
+
+
 ---
 
 ## 简体中文
@@ -134,11 +148,19 @@ tests/                           标准库单元测试
 - 原生验证耗时长且依赖操作系统 GUI/原生引擎；自动化门禁只能复核记录，不能替代实际测试。
 - 没有许可证授权第三方角色或工具。请只处理你有合法访问、修改和使用权的资产，并遵守上游许可。
 
+### 版权与免责声明
+
+本项目仅分享工程方法、脚本和自编摘要。角色、游戏资源、第三方工具与动作 VMD 归各自权利人/作者所有；仓库不含它们。**本项目仅为学习交流，不用于商业用途。** 使用者须自行提供对应游戏的合法资源目录与目标角色名字；项目作者不提供游戏资源，也不保证任意角色无需适配即可转换。使用本项目即表示你理解并自行承担合规与使用风险。
+
 ---
 
 ## English
 
 ### What this project is
+
+> ### Required prerequisites supplied by the user / Disclaimer
+> **This project is for learning, exchange, and technical study only; it is not for commercial use.** It is unofficial and not affiliated with, sponsored by, or endorsed by any game publisher, character rights holder, or tool vendor. No game client, resource directory, models, textures, animation clips, motion data, keys, or third-party tools are supplied. **You must provide your own lawfully accessible game resource directory and the target character's name or internal ID**, plus authorized Blender, mmd_tools/SekaiBlender, native MikuMikuDance, and Python environments. Laws, terms of service, licenses, and copyright apply; do not use this project for infringement, access-control circumvention, paywall evasion, commercial redistribution, or other unlawful activity. You are responsible for your inputs and use.
+
 
 A workflow toolkit for turning **any authorized, rigged character** (for example FBX or `.blend`) into a deliverable MikuMikuDance model, while preserving an editable Blender source project and evidence-based release gates.
 
@@ -224,6 +246,7 @@ tests/                           Standard-library unit tests
 - Structural reports do not prove triangle-level nonintersection; native sampling cannot prove every unseen angle.
 - Native validation is slow and depends on a real engine/runtime. Gates summarize evidence; they do not replace real playback.
 - No rights are granted to third-party characters, tools or motion data. Use only assets you are authorized to process.
+- **Learning/exchange only, non-commercial, unofficial disclaimer:** This repository is a technical study record. You must source your own licensed game resource directory and specify the target character; the authors provide no game assets and make no guarantee that an arbitrary character works without a dedicated adapter.
 
 ### License / rights
 

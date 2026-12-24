@@ -9,6 +9,16 @@ disable-model-invocation: true
 Operate the general workflow in this repository. Character-specific scripts under
 `examples/` are reference implementations, not universal automagic.
 
+## User-supplied prerequisites and compliance
+
+This project is **for learning, exchange, and technical study only; non-commercial use only**. It is unofficial and not affiliated with or endorsed by any game publisher, character rights holder, or tool vendor. No game resources, models, textures, clips, VMDs, keys, accounts, or third-party tools are supplied. Before running the workflow, ask the user to identify and provide:
+
+1. their **own lawfully accessible resource directory for the specific game**;
+2. the **target character name (or internal character ID)**;
+3. authorized installations of the required tools and any applicable permissions.
+
+If rights or inputs are missing, stop. Do not bypass access controls, licenses, or game terms. Do not use this project for infringement or commercial redistribution.
+
 ## Non-negotiable rules
 
 1. Process only assets you are authorized to use. Never commit game meshes,

@@ -1,56 +1,97 @@
-# Architecture / 流程架构
+# Generic architecture / 通用架构
 
-The repository documents a local, asset-dependent pipeline. Code is kept close to the working implementation; model files and source data are intentionally absent.
+`mmd_pipeline` is the character-neutral core. Tool-driving Blender/Windows scripts are **adapters** because every source rig needs explicit bone, material, expression and attachment rules. A working adapter for one character is evidence, not a universal driver.
 
-## Data flow
+## Responsibilities
 
-1. **Source rig inspection** — original FBX contains a 327-bone body/deform armature and a 72-bone original facial control rig under `joint_face`. The character body and facial parts are not redistributable.
-2. **PBR assembly** — restore materials, eye layers, warm skin tone, geometry, and bone display. Manual expression presets are authored from the original facial bone weights.
-3. **MMD conversion** — `mmd_01_prepare.py` → `mmd_02_convert_rig.py` → `mmd_03_use_mmdtools.py` → `mmd_04_finalize_export.py`. The Convert-to-MMD preset callback can log nonfatal `symmetric_bone` warnings; check the stage outputs and final artifact rather than a single noisy log line.
-4. **Physics postprocess** — `mmd_08_optimize_pmx.py` rebuilds rigid bodies and joints from scratch. It preserves the tested dynamic capsule model and body/accessory collision regions.
-5. **Original emotion recovery** — capture original `Emo_Watchmaker_00_*` clips, repair short-index parsing, map transform paths by CRC32, then add Actions and peak-derived shape keys to the PBR blend.
-6. **Round-trip** — rebuild PMX, verify PMX structure using `verify_mmd_pmx.py`, re-import with mmd_tools, and run native MMD checks.
+| Layer | Generic responsibility | Character-specific input |
+|---|---|---|
+| Profile | Declare tools, paths, stages, validation policy | Rig/tool names and local paths |
+| Normalize | Produce clean PBR and identity-preserving edits | Materials, color calibration, helper bones |
+| Convert | Map source armature to MMD-compatible rig/materials | Bone-name mapping, IK, material overrides |
+| Face | Preserve or add morph targets / Actions | Facial controls, original clip mapping |
+| Physics | Audit ownership, assign modes/groups/masks/joints | Bone-based locations, extents, chain dynamics |
+| Evidence | Typed reports, isolated candidates, promotion | Motion list, review scope and limitations |
 
-## Physics invariants
+## What is implemented in this repository
 
-| Class | Count | Mode | Collision behavior |
-|---|---:|---|---|
-| Dynamic `_JNT` accessories | 193 | hair mode1 57; cloth/accessory mode2 136 | Regional whitelist groups 2/3 against static groups 4–8 |
-| Inner body `HIT_*` capsules | 13 | static | Group 4 torso, 5 right arm, 6 left arm, 7 right leg, 8 left leg |
-| Attached `PART_*` shoulder/elbow/hip capsules | 6 | static follow-bone | Collide with cloth/accessories through the same allowed groups |
-| Structural anchors | 10 | static | Mask 0; joints only |
+- A working reference adapter for one rig: PBR generation, mmd_tools conversion, physics postprocessing, original-emotion baking and round-trip checks. See [Hearthlorn case study](case-studies/hearthlorn.md).
+- A standard-library `mmd_pipeline` package: profile validation, tool presence checks, ordered stages, report gating.
+- A documented manual protocol for native validation and candidate promotion.
 
-Totals: **222 rigid bodies** (193 dynamic + 29 static entries) and **193 joints**. Dynamic groups are not self-colliding with each other.
+Not implemented as a universal auto-adapter: arbitrary game decompilation, automatic semantic mapping of unknown bone rigs, generated soft-body meshes, or one-command execution for every character.
 
-Dynamic bodies are capsules aligned to accessory bone chains. Tip masses are lighter than roots; attenuation is high to suppress jitter; rotation is limited on two axes. Do not globally lower collision masks or enlarge static spheres to “fix” penetration without checking for locked cloth and explosion.
+## Project profile
 
-## Accessory completeness audit
+`configs/project.example.json` is the generic template. Its important contracts:
 
-An earlier claim “all accessories have rigid bodies” was incomplete: it counted only the 195 `_JNT` bones. The audit then found six additional weighted non-JNT part bones without bodies:
+- `schema_version` is `"1.0"`.
+- `project.id`, `project.display_name`, `project.source_format` are required non-empty strings.
+- `paths.tools` requires `blender`, `mmd`, and `python`; optional tools are allowed.
+- `adapter` names the implementation that knows a particular character/toolchain.
+- `stages` is a non-empty ordered subset of:
 
-| Bone | Weighted vertices | Rigid-body attachment |
-|---|---:|---|
-| `ShoulderPart1_R/L` | 326 / 355 | Follow-bone capsules, arm groups |
-| `ElbowPart1_R/L` | 524 / 864 | Follow-bone capsules, arm groups |
-| `HipPart1_R/L` | 155 / 382 | Follow-bone capsules, leg groups |
+  `acquire`, `normalize_pbr`, `convert_mmd`, `build_expressions`, `build_physics`, `validate_structure`, `validate_native`, `promote_release`.
 
-After adding them: all195 JNT references have bodies, all six accessory-part bones have bodies, and validation asserts `MISSING_PARTS=[]`. `joint_face` and facial helpers are expression controls, not physics accessories.
+`mmd-pipeline validate-config` checks these rules. `doctor` treats folder-style placeholders (e.g. `<path to ...>`) as missing, so a copied example deliberately fails until configured. `plan` preserves the canonical order.
 
-## Original emotion recovery notes
+## Evidence contract
 
-- Raw source clips contain absolute local rotations. Right-side mirror bones have ~180° rest orientation; direct application visibly mis-closes eyes.
-- `add_original_emotion_animation.py` maps absolute rotations through the reflected coordinate convention and rest-relative pose basis, then stores Actions and peak-derived shape keys.
-- Actions are animation in Blender/PBR. PMX only embeds vertex morph targets; the original Actions are not embedded as PMX animation. The regenerated PMX carries the 11 peak-derived morphs plus the original 45.
-- Mapping statistics, not raw game curves, are published in `verification/summary.json`.
+The generic report inspector accepts a JSON object containing a `checks` mapping of descriptive names to booleans. Every declared boolean must be `true`. Optional top-level gates are also honored:
 
-## Stage-2 candidate discipline
+- `all_checks_passed` must be `true` if present;
+- `failed` / `failures` must be empty lists if present;
+- `rc` / `returncode` must be 0 if present;
+- `missing` / `missing_frames` must be 0 if present.
 
-- Baseline is backed up first.
-- Each candidate has its own directory, PMX, textures, spec, and manifest.
-- C01 is the only promoted candidate: 41 coat-tail masks changed `400 → 496`.
-- C02/C03 remain experimental and unverified; never treat candidate presence as delivery approval.
-- A candidate replaces the final file only after native replay across IRISOUT_M, Hold on Tight, and Phut Hon.
+A report with zero boolean checks is rejected. Domain-specific adapters can add numeric metrics and nested evidence, but numeric success counters never replace the explicit booleans. Example:
 
-## Known limitations
+```json
+{
+  "checks": {
+    "single_root": true,
+    "weights_normalized": true,
+    "all_attachment_bones_have_rigid": true
+  },
+  "all_checks_passed": true,
+  "rc": 0,
+  "missing": 0
+}
+```
 
-The delivered collision system is a small set of rigid proxy capsules, not soft-body mesh collision or a differentiable cloth solver. Hair is isolated from the body. Cloth–cloth and accessory–accessory collisions are disabled. These are explicit future-work items, not hidden assumptions.
+This is a **data contract**, not a claim that those assertions are sufficient for visual quality.
+
+## Candidate lifecycle
+
+```text
+immutable baseline ──copy──> candidate A
+                    └─────> candidate B
+native gate on A: pass ──> promote A (final hash == candidate hash)
+native gate on B: not run/failed ──> never promoted
+```
+
+Keep candidate specs/profiles, validation reports, sample images and manifests together. Never regenerate candidates incrementally on top of each other; restart from the frozen baseline for each controlled experiment.
+
+## Physics adapter guidance
+
+1. **Inventory:** enumerate every deform bone. Separate core body/face controls from weighted accessories. Do not rely on one suffix or one prefix list.
+2. **Ownership audit:** make every weighted non-facial accessory bone point to a rigid entry. Some parts should be rigidly attached (follow-bone), not loose dynamic pendulums.
+3. **Geometry:** align capsules on actual binding/joint segments and measure radii from weighted vertices or verified collision envelopes.
+4. **Response:** choose hair/cloth modes and stable mass/damping/rotation limits from a known-working reference, then test your character.
+5. **Regions:** assign explicit collision group numbers to torso/limbs/other. Mask bits must be reciprocal.
+6. **Clearance:** detect rest-pose overlap before playback. An approach can work on one character's proportions and fail on another's; clearance analysis is not optional.
+7. **Isolation:** hair may be deliberately collision-isolated to avoid root lock. Document such choices. Do not report isolated systems as “all collisions enabled”.
+8. **Candidate changes:** adjust one category of masks/radii at a time. Re-run clearance and native regression.
+
+`examples/hearthlorn/scripts/` gives concrete implementations of the geometry/rigid/mask logic. Adapt path/name lists to a new rig; do not assume its constants transfer.
+
+## Expression adapter guidance
+
+- Procedural path: derive facial shapes by posing original facial bones, evaluate weighted mesh displacement, bake relative shape keys. Keep rest values zero and preserve previously approved shapes as independent layers.
+- Source-animation path: recover clips only from assets you may process, map transform paths to bones, verify coordinate handedness and mirrored rest orientations by rendered direction, not just numeric export success.
+- Record source clip count, mapped clip count, unmapped fragments, channels actually used, duration, sample rate, peak displacement and whether original translations/material curves were applied.
+- Surface facial animation differs from vertex morph storage: an Actions library in a `.blend` is not embedded in PMX; PMX carries vertex target data. State which artifact stores which.
+
+## Tool/runtime boundaries
+
+Script path constants and Windows native automation are adapter concerns. The profile/report CLI is cross-platform; Blender/mmd_tools/MMD execution is not. Native screenshots and GUI stepping can be affected by OS code pages, fonts, window layout and installed engine version; record the tested environment.

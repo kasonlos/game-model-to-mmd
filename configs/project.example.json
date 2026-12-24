@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "my_character",
+    "display_name": "My Rigged Character",
+    "source_format": "fbx",
+    "description": "Replace paths and rig naming conventions with your own character adapter."
+  },
+  "adapter": "generic.blender-mmd",
+  "paths": {
+    "workspace": "<absolute path to your private workspace>",
+    "tools": {
+      "blender": "<path to blender.exe>",
+      "sekai_blender": "<path to SekaiBlender.exe>",
+      "mmd": "<path to MikuMikuDance.exe>",
+      "python": "python",
+      "ffmpeg": "<optional path; remove if unused>"
+    }
+  },
+  "rig": {
+    "source_armature": "<armature object or bone naming rule>",
+    "facial_control_root": "<optional root bone of extra facial controls>",
+    "facial_helper_policy": "hide_after_bake",
+    "deform_weight_limit": 4
+  },
+  "physics": {
+    "dynamic_bone_suffix": "_JNT",
+    "dynamic_shape": "capsule",
+    "assignments_are_declarative": true,
+    "require_complete_accessory_audit": true,
+    "forbid_unpaired_collision_masks": true
+  },
+  "validation": {
+    "structural_report_gate": "all checks true",
+    "native_engine": "MikuMikuDance",
+    "motions": [
+      {"id": "<motion-a>", "grid": "sequential native frame stepping", "sample_every_n_frames": 5},
+      {"id": "<motion-b>", "grid": "sequential native frame stepping", "sample_every_n_frames": 5}
+    ],
+    "promotion_requires": ["export_ok", "reimport_ok", "structure_ok", "native_playback_stable", "visual_review_ok"]
+  },
+  "stages": [
+    "acquire",
+    "normalize_pbr",
+    "convert_mmd",
+    "build_expressions",
+    "build_physics",
+    "validate_structure",
+    "validate_native",
+    "promote_release"
+  ],
+  "extensions": {}
+}

@@ -1,5 +1,5 @@
 {
-  "project": "hearthlorn-mmd-pipeline",
+  "project": "game-model-to-mmd",
   "scope": "pipeline code and recorded verification summary; proprietary assets excluded",
   "status": "stage1 complete and stage2 C01 promoted; broader self-collision remains future work",
   "final_recorded_artifacts": {

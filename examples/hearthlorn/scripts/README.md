@@ -30,9 +30,9 @@ These scripts are the working implementations retained for reproducibility and a
 
 ## Stage-2 scripts
 
-`scripts/stage2/run_native_scan.py` drives native MMD scanning; `build_candidate.py` edits a copy of the baseline's collision fields; `kinematic_overlap_scan.py` is an FK proxy pre-screen (not native simulation); other scripts inspect/extract/summarize/contact-sheet.
+`examples/hearthlorn/scripts/stage2/run_native_scan.py` drives native MMD scanning; `build_candidate.py` edits a copy of the baseline's collision fields; `kinematic_overlap_scan.py` is an FK proxy pre-screen (not native simulation); other scripts inspect/extract/summarize/contact-sheet.
 
-Those tools were run from a separate experiment workspace with more driver files/configuration than are copied here. Treat `scripts/stage2` as method and analysis source, not a guaranteed standalone test harness.
+Those tools were run from a separate experiment workspace with more driver files/configuration than are copied here. Treat `examples/hearthlorn/scripts/stage2` as method and analysis source, not a guaranteed standalone test harness.
 
 ## Reproduction guidance
 

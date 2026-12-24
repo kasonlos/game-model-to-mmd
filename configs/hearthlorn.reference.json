@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "project": {
+    "id": "hearthlorn",
+    "display_name": "钟表匠 · 失乡客 / The Watchmaker · Hearthlorn",
+    "source_format": "original game FBX + AnimationClip",
+    "description": "Reference adapter only; the framework does not depend on this character."
+  },
+  "adapter": "examples.hearthlorn",
+  "paths": {
+    "workspace": "<your private asset workspace>",
+    "tools": {
+      "blender": "<Blender 3.0 executable>",
+      "sekai_blender": "<SekaiBlender executable with mmd_tools>",
+      "mmd": "<MikuMikuDance executable>",
+      "python": "python"
+    }
+  },
+  "rig": {
+    "source_armature": "327 deform bones",
+    "facial_control_root": "joint_face",
+    "facial_helper_policy": "hide_after_bake",
+    "deform_weight_limit": 4,
+    "original_emotion_family": "Emo_<Character>_*"
+  },
+  "physics": {
+    "dynamic_bone_suffix": "_JNT",
+    "dynamic_shape": "capsule",
+    "assignments_are_declarative": true,
+    "require_complete_accessory_audit": true,
+    "forbid_unpaired_collision_masks": true,
+    "region_groups": {"right_arm": 5, "left_arm": 6, "right_leg": 7, "left_leg": 8},
+    "other_groups": {"hair": 1, "cloth": 2, "accessory": 3, "torso": 4}
+  },
+  "validation": {
+    "structural_report_gate": "all checks true",
+    "native_engine": "MikuMikuDance 9.32 x64",
+    "motions": [
+      {"id": "IRISOUT_M", "last_frame": 785, "steps": 786, "samples": 158},
+      {"id": "HoldOnTight", "last_frame": 436, "steps": 437, "samples": 89},
+      {"id": "PhutHon", "last_frame": 1140, "steps": 1141, "samples": 229}
+    ],
+    "promotion_requires": ["export_ok", "reimport_ok", "structure_ok", "native_playback_stable", "visual_review_ok"]
+  },
+  "stages": ["acquire", "normalize_pbr", "convert_mmd", "build_expressions", "build_physics", "validate_structure", "validate_native", "promote_release"],
+  "extensions": {
+    "reference_evidence": "examples/hearthlorn/verification/summary.json",
+    "case_study": "docs/case-studies/hearthlorn.md"
+  }
+}

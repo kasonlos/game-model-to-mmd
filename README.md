@@ -56,7 +56,7 @@ flowchart LR
 | `validate_native` | 原生引擎真实物理播放、多VMD、抽帧复查 | 无飞散/冻结/丢失/明显回归 |
 | `promote_release` | 复制已验候选、更新报告与清单 | 只有通过全部门槛才可覆盖最终文件 |
 
-详细设计见 [通用架构](docs/architecture.md)；可操作的验收清单见 [验证手册](docs/validation.md)。
+ 详细设计见 [通用架构](docs/architecture.md)；验收门槛见 [验证手册](docs/validation.md)；从盘点、转换、表情/物理后处理到原生复验与晋级的完整命令见 **[完整执行手册（简体中文）](docs/runbook.zh-CN.md)**。给AI编码代理使用的入口是根目录 [SKILL.md](SKILL.md)。
 
 ### 配置驱动入口
 
@@ -116,9 +116,11 @@ mmd-pipeline inspect-report path/to/verification.json
 
 ```text
 mmd_pipeline/                     通用、无依赖的配置/报告/CLI包
+SKILL.md                         Agent Skill入口、任务边界与必须执行的流程
 configs/                        通用profile模板 + 一个参考角色profile
 docs/architecture.md            通用架构与数据契约
 docs/validation.md              通用证据门槛与调参手册
+docs/runbook.zh-CN.md           从输入到发布的分步命令与验收清单
 docs/case-studies/hearthlorn*.md 参考实现的详细案例，不是核心依赖
 examples/hearthlorn/             参考适配器脚本与脱敏验证摘要
 tests/                           标准库单元测试
@@ -157,7 +159,7 @@ It is not tied to one game, character, or filename. The [Hearthlorn reference ad
 | `validate_native` | Real engine playback on multiple motions | No explosion, freeze, loss or reviewed regression |
 | `promote_release` | Promote only the approved candidate and refresh manifests | All gates passed |
 
-See [architecture](docs/architecture.md) and the [validation playbook](docs/validation.md).
+See [architecture](docs/architecture.md) and the [validation playbook](docs/validation.md). The complete command-by-command runbook (Simplified Chinese) is [docs/runbook.zh-CN.md](docs/runbook.zh-CN.md). Coding agents can start with [SKILL.md](SKILL.md).
 
 ### Config-driven entry point
 
@@ -205,9 +207,11 @@ These are reference measurements only, not promises for arbitrary characters. Se
 
 ```text
 mmd_pipeline/                     Generic dependency-free profile/report/CLI package
+SKILL.md                         Agent Skill entry point, rules, stop conditions
 configs/                         Generic profile template + one reference-character profile
 docs/architecture.md             Generic architecture and data contracts
 docs/validation.md               Generic evidence gates and tuning playbook
+docs/runbook.zh-CN.md           End-to-end Chinese execution runbook
 docs/case-studies/hearthlorn*.md Detailed reference case (not a core dependency)
 examples/hearthlorn/             Reference-adapter scripts and sanitized evidence summary
 tests/                           Standard-library unit tests
